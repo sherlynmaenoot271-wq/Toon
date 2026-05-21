@@ -1,0 +1,518 @@
+:root {
+    --ivory: #FFF8F0;
+    --gold: #D4AF37;
+    --deep-green: #c58a8a;
+    --dark-pink: #faf6f7;
+    --light-purple: #c084fc;
+    --dusty-rose: #c58a8a;
+    --blush: #f4c2c2;
+}
+
+/* =========================
+   GENERAL
+========================= */
+body {
+    font-family: 'Lora', serif;
+    color: #333;
+    background-color: var(--ivory);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep-green);
+}
+
+.section-title {
+    color: var(--deep-green);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    background-color: var(--dusty-rose);
+    padding: 20px 0;
+    transition: all 0.4s;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar-nav {
+    gap: 10px;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    color: black !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+    color: var(--light-purple) !important;
+    background-color: var(--ivory);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--light-purple) !important;
+}
+
+/* BOOK CONSULTATION BUTTON */
+.navbar .btn-gold {
+    background: transparent !important;
+    color: black !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-weight: 500;
+    padding: 8px 14px !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-gold:hover {
+    color: var(--light-purple) !important;
+    background-color: var(--ivory) !important;
+    transform: none;
+}
+
+/* =========================
+   BRAND
+========================= */
+.navbar-brand {
+    color: white !important;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.navbar-brand i {
+    color: white !important;
+}
+
+.navbar-brand:hover,
+.navbar-brand:hover i {
+    color: var(--light-purple) !important;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('https://img.magnific.com/free-photo/golden-wedding-rings-white-rose-from-wedding-bouquet_8353-10467.jpg?semt=ais_hybrid&w=740&q=80')
+        center/cover no-repeat;
+
+    height: 20vh;
+height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+}
+
+.hero h1,
+.hero p,
+.hero small {
+    color: white;
+}
+
+/* =========================
+   HERO BUTTONS
+========================= */
+.hero .btn-gold,
+.hero .btn-outline-light {
+    background-color: transparent !important;
+    border: 2px solid var(--blush) !important;
+    color: var(--black) !important;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    padding: 12px 30px;
+    font-weight: 600;
+}
+
+/* HOVER EFFECT */
+.hero .btn-gold:hover,
+.hero .btn-outline-light:hover {
+    background-color: var(--blush) !important;
+    color: white !important;
+    border-color: var(--blush) !important;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   CARDS
+========================= */
+.card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-img-top {
+    height: 594px;
+    object-fit: cover;
+}
+
+/* =========================
+   GALLERY
+========================= */
+.gallery-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 0.4s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   TESTIMONIALS
+========================= */
+#testimonials {
+    background-color: var(--dusty-rose);
+    padding: 100px 0;
+}
+
+#testimonials .card {
+    background-color: white;
+}
+
+#testimonials p {
+    color: #333;
+}
+
+#testimonials small {
+    color: #555;
+}
+
+/* =========================
+   BLOG
+========================= */
+#blog .card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+.contact-item {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.contact-item i {
+    color: var(--blush);
+}
+
+/* =========================
+   FORMS
+========================= */
+.form-control {
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus {
+    border-color: var(--blush);
+    box-shadow: 0 0 0 0.2rem rgba(244,194,194,0.25);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background-color: var(--deep-green);
+    color: white;
+    padding: 40px 0;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* =========================
+   UTILITIES
+========================= */
+.text-gold {
+    color: var(--blush) !important;
+}
+
+.border-gold {
+    border: 2px solid var(--blush) !important;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 700px;
+        padding: 100px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero .btn {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .gallery-img {
+        height: 250px;
+    }
+} 
+
+.package-title {
+    color: black !important;
+}
+.sidebar {
+    width: 250px;
+    position: fixed;
+    height: 100%;
+    z-index: 1000;
+}
+
+.main-content {
+    margin-left: 250px;
+}
+
+/* 📱 MOBILE FIX */
+@media (max-width: 991px) {
+    .sidebar {
+        display: none;
+        margin-left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+/* ✅ FIXED MOBILE MENU */
+@media (max-width: 991px) {
+    #mobileMenu {
+        position: fixed;
+        width: 250px;
+        height: 100%;
+        z-index: 1000;
+        top: 0;
+        left: -270px;           /* Hidden */
+        transition: left 0.4s ease;
+        display: block !important;
+    }
+
+    #mobileMenu.show-menu {
+        left: 0;                /* Visible */
+    }
+}
+/* =========================
+   SIDEBAR / MOBILE MENU
+========================= */
+
+.sidebar {
+    width: 250px;
+    position: fixed;
+    height: 100%;
+    z-index: 1000;
+    background: var(--dusty-rose); /* o kung ano man ang gusto mo */
+    transition: all 0.4s ease;
+    overflow-y: auto;
+}
+
+.main-content {
+    margin-left: 250px;
+    transition: all 0.4s ease;
+}
+
+/* 📱 MOBILE MENU */
+@media (max-width: 991px) {
+    .sidebar {
+        left: -270px;           /* Hidden sa kaliwa */
+        display: block !important;   /* importante ito */
+    }
+
+    .sidebar.show-menu {
+        left: 0;                /* Visible */
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+/* Optional: Dark overlay kapag bukas ang menu */
+@media (max-width: 991px) {
+    .sidebar.show-menu::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 250px;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: -1;
+    }
+}
+.card img {
+  height: 220px;
+  object-fit: cover;
+}
+.nav-btn{
+  transition: 0.3s;
+}
+
+.nav-btn:hover{
+  background: rgba(255,255,255,0.1);
+}
+
+.nav-btn.active{
+  background: rgba(255,255,255,0.15);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #2d5a4c;
+    color: white;
+}
+
+button {
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+button:first-child {
+    background: green;
+    color: white;
+}
+
+button:last-child {
+    background: red;
+    color: white;
+}
+
+.footer{
+    background: #c98f8f;
+    color: white;
+    padding: 10px;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.footer{
+    background: #c98f8f;
+    margin: 0;
+    padding: 20px 0;
+}
+
+.footer-bottom{
+    margin: 0;
+    border-top: none;
+    color: white;
+    text-align: center;
+}
+/* REMOVE WHITE HIGHLIGHT */
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* REMOVE DEFAULT BUTTON STYLE */
+button{
+  border:none;
+  outline:none;
+}
+
+/* SIDEBAR FIX */
+.sidebar{
+  background:linear-gradient(to bottom,#2E4F3A,#1F3A2B);
+  transition:0.3s ease;
+}
+
+/* ACTIVE NAV */
+.nav-btn.active{
+  background:rgba(255,255,255,0.15);
+}
+
+/* MOBILE */
+.mobile-menu{
+  display:none;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  z-index:998;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+@media(max-width:768px){
+
+  .sidebar{
+    position:fixed;
+    left:-100%;
+    top:0;
+    width:280px;
+    height:100%;
+    z-index:999;
+  }
+
+  .sidebar.active{
+    left:0;
+  }
+
+  .mobile-menu{
+    display:block;
+  }
+
+  main{
+    width:100%;
+  }
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Elegant Moments Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+<style>
+.sidebar {
+  background: linear-gradient(180deg, #2E4F3A 0%, #1F3A2B 100%);
+  box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+}
+
+.sidebar a {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  padding: 10px 15px;
+  border-radius: 7px;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateX(5px);
+}
+
+.sidebar .active {
+  background: rgba(255,255,255,0.12);
+}
+
+.sidebar .logo-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.sidebar .logo-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+}
+
+.sidebar .profile-circle {
+  width: 48px;
+  height: 48px;
+  background: #F8C8DC;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2E4F3A;
+  font-weight: bold;
+  font-size: 18px;
+}
+</style>
+
+<body class="bg-[#FFF8F0]">
+
+<div class="flex h-screen">
+
+<div class="sidebar w-52 text-white flex flex-col justify-between">
+
+  <!-- LOGO -->
+  <div class="text-center p-8 border-b border-white/10">
+    <h1 class="logo-title">Elegant Moments</h1>
+    <p class="logo-sub">Wedding Planner</p>
+  </div>
+
+  <!-- NAV -->
+  <nav class="flex flex-col gap-2 px-6 mt-6">
+    <a href="#" onclick="showSection('dashboard')">🏠 Dashboard</a>
+    <a href="#" onclick="showSection('inquiries')">📩 Inquiries</a>
+    <a href="#" onclick="showSection('bookings')">📅 Bookings</a>
+    <a href="portfolio.html" onclick="showSection('portfolio')">📸 Portfolio</a>
+    <a href="blog.html" onclick="showSection('blog')">📰 Blog</a>
+    <a href="#" onclick="showSection('clients')">❤️ Clients</a>
+    <a href="#" onclick="showSection('settings')">⚙️ Settings</a>
+  </nav>
+
+  <!-- PROFILE -->
+  <div class="p-6 border-t border-white/10">
+    <div class="flex items-center gap-4 mb-4">
+      <div class="profile-circle">SN</div>
+      <div>
+        <p class="font-semibold">Sherlyn Mae Noot</p>
+        <p class="text-sm text-white/60">Administrator</p>
+      </div>
+    </div>
+
+    <button onclick="logout()" class="flex items-center gap-3 text-[#F8C8DC] hover:opacity-80">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="flex-1 overflow-y-auto">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="p-8">
+  <h2 class="text-2xl mb-4">Dashboard</h2>
+  <p>Welcome to your admin panel.</p>
+</div>
+
+<!-- INQUIRIES -->
+<div id="inquiries" class="p-8 hidden">
+  <h2 class="text-2xl mb-6">Inquiries</h2>
+
+  <table class="w-full bg-white rounded-xl overflow-hidden">
+    <thead class="bg-[#2E4F3A] text-white">
+      <tr>
+        <th class="p-3">Name</th>
+        <th class="p-3">Email</th>
+        <th class="p-3">Date</th>
+        <th class="p-3">Venue</th>
+        <th class="p-3">Action</th>
+      </tr>
+    </thead>
+    <tbody id="inquiryTable"></tbody>
+  </table>
+</div>
+
+<!-- BOOKINGS -->
+<div id="bookings" class="p-8 hidden">
+  <h2 class="text-2xl mb-6">Bookings (Approved)</h2>
+
+  <table class="w-full bg-white rounded-xl overflow-hidden">
+    <thead class="bg-[#2E4F3A] text-white">
+      <tr>
+        <th class="p-3">Name</th>
+        <th class="p-3">Email</th>
+        <th class="p-3">Date</th>
+        <th class="p-3">Venue</th>
+        <th class="p-3">Status</th>
+      </tr>
+    </thead>
+    <tbody id="bookingTable"></tbody>
+  </table>
+</div>
+
+</div>
+</div>
+    <!-- ==================== CLIENTS ==================== -->
+<!-- CLIENTS -->
+<div id="clients" class="p-8 hidden">
+  <h3 class="heading-font text-2xl mb-6">Clients</h3>
+
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <table class="w-full text-center">
+      <thead class="bg-[#2E4F3A] text-white">
+        <tr>
+          <th class="p-3">Couple Name</th>
+          <th class="p-3">Email</th>
+          <th class="p-3">Wedding Date</th>
+          <th class="p-3">Venue</th>
+          <th class="p-3">Status</th>
+        </tr>
+      </thead>
+
+      <tbody id="clientsTable" class="text-sm"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function loadClients() {
+  const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+  const table = document.getElementById("clientsTable");
+
+  table.innerHTML = "";
+
+  bookings.forEach(client => {
+    const row = `
+      <tr class="border-b">
+        <td class="p-3">${client.name || ""} & ${client.partner || ""}</td>
+        <td class="p-3">${client.email || ""}</td>
+        <td class="p-3">${client.date || ""}</td>
+        <td class="p-3">${client.venue || ""}</td>
+        <td class="p-3">
+          <span class="status-approved">Active</span>
+        </td>
+      </tr>
+    `;
+    table.innerHTML += row;
+  });
+}
+/* ================= NAVIGATION ================= */
+function showSection(section) {
+  document.querySelectorAll('#dashboard, #inquiries, #bookings')
+    .forEach(div => div.classList.add('hidden'));
+
+  document.getElementById(section).classList.remove('hidden');
+}
+
+/* ================= LOAD INQUIRIES ================= */
+function loadInquiries() {
+  const inquiries = JSON.parse(localStorage.getItem("inquiries")) || [];
+  const table = document.getElementById("inquiryTable");
+
+  table.innerHTML = "";
+
+  inquiries.forEach((inq, index) => {
+    table.innerHTML += `
+      <tr class="border-b text-center">
+        <td class="p-2">${inq.name}</td>
+        <td class="p-2">${inq.email}</td>
+        <td class="p-2">${inq.date}</td>
+        <td class="p-2">${inq.venue}</td>
+        <td class="p-2 space-x-2">
+          <button onclick="approve(${index})" class="bg-green-500 text-white px-3 py-1 rounded">
+            Accept
+          </button>
+          <button onclick="decline(${index})" class="bg-red-500 text-white px-3 py-1 rounded">
+            Decline
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+/* ================= APPROVE ================= */
+function approveInquiry(index) {
+  const approved = inquiries[index];
+
+  approved.status = "Approved";
+
+  bookings.push(approved);
+
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+
+  inquiries.splice(index, 1);
+  localStorage.setItem("inquiries", JSON.stringify(inquiries));
+
+  loadInquiries();
+  loadBookings();
+  loadClients(); // 🔥 ADD THIS
+
+  alert("✅ Approved! Added to bookings & clients.");
+}
+
+/* ================= DECLINE ================= */
+function decline(index) {
+  let inquiries = JSON.parse(localStorage.getItem("inquiries")) || [];
+
+  inquiries.splice(index, 1);
+
+  localStorage.setItem("inquiries", JSON.stringify(inquiries));
+
+  loadInquiries();
+
+  alert("❌ Inquiry declined");
+}
+
+/* ================= LOAD BOOKINGS ================= */
+function loadBookings() {
+  const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+  const table = document.getElementById("bookingTable");
+
+  table.innerHTML = "";
+
+  bookings.forEach(b => {
+    table.innerHTML += `
+      <tr class="border-b text-center">
+        <td class="p-2">${b.name}</td>
+        <td class="p-2">${b.email}</td>
+        <td class="p-2">${b.date}</td>
+        <td class="p-2">${b.venue}</td>
+        <td class="p-2">
+          <span class="status-approved">Approved</span>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+/* ================= DEMO DATA (OPTIONAL) ================= */
+if (!localStorage.getItem("inquiries")) {
+  localStorage.setItem("inquiries", JSON.stringify([
+    {name:"Maria Santos", email:"maria@email.com", date:"2026-06-10", venue:"Garden"},
+    {name:"Anna Cruz", email:"anna@email.com", date:"2026-07-05", venue:"Beach"}
+  ]));
+}
+
+/* ================= INIT ================= */
+window.onload = () => {
+ loadInquiries();
+loadBookings();
+loadClients();
+};
+
+</script>
+
+</body>
+</html>
